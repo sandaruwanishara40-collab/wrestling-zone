@@ -1,0 +1,6 @@
+<?php
+require_once __DIR__.'/../includes/bootstrap.php';require_admin();
+if($_SERVER['REQUEST_METHOD']==='POST'){verify_csrf();$event=trim($_POST['event_title']??'');$update=trim($_POST['update_text']??'');if($event!==''&&$update!==''){$stmt=$pdo->prepare("INSERT INTO match_updates(event_title,update_text) VALUES(?,?)");$stmt->execute([$event,$update]);$notice='Match update published.';}}
+$pageTitle='Admin dashboard';require __DIR__.'/../includes/header.php';?>
+<section class="section admin-section"><p class="eyebrow">SITE MANAGEMENT</p><h1 class="page-title">Admin dashboard</h1><?php if(!empty($notice)):?><p class="success"><?=e($notice)?></p><?php endif;?><div class="admin-grid"><form class="auth-card" method="post"><h2>Publish match update</h2><input type="hidden" name="csrf" value="<?=e(csrf_token())?>"><label>Event title<input name="event_title" required></label><label>Update<textarea name="update_text" rows="5" required></textarea></label><button class="btn">Publish update</button></form><div class="auth-card"><h2>Manage content</h2><p class="muted">Add or edit video records through your database manager (phpMyAdmin) for this starter version.</p><p><a class="text-link" href="../videos.php">View public video library →</a></p></div></div></section>
+<?php require __DIR__.'/../includes/footer.php';?>
